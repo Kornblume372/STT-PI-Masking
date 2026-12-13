@@ -1,0 +1,16 @@
+# Python 3.11 or later.
+# The filter (2_filter/mask_transcript.py) needs only the standard library for its rules;
+# torch and transformers are needed for its NER step (use_ner=True).
+torch==2.15.0
+transformers==5.27.0
+
+# Analysis (1_data_analysis/). Versions recorded by the feature-ranking run (results/e3_ranking_inputs.csv):
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.10.0
+xgboost==3.4.1
+
+# Transcription and audio (1_data_analysis/stt/). Versions installed in the environment used for transcription:
+faster-whisper==1.2.1
+soundfile==0.14.0
+scipy==1.18.1

@@ -1,0 +1,10 @@
+﻿split,setting,engine,events,leaks,new_leaks_vs_slides,fixed_vs_slides,numeric_events,numeric_leaks,hangul_number_leaks,split4_events,split4_leaks,name_leaks,address_leaks,email_leaks,controls,masked_controls,masked_control_chars,masked_outside_chars,mask_transcript_sha256
+test,R1,transcribe2,1827,277,248,0,778,142,133,23,5,102,29,4,495,18,70,1513,a0c7b950e2fc66174e5e65732c75ed77b84f33faa9be13c2b044febfee19a867
+test,R1,small,1827,594,461,0,778,186,87,131,61,243,150,15,495,20,80,1730,a0c7b950e2fc66174e5e65732c75ed77b84f33faa9be13c2b044febfee19a867
+test,R1,large-v3,1827,131,87,0,778,20,5,31,4,74,27,10,495,25,110,1509,a0c7b950e2fc66174e5e65732c75ed77b84f33faa9be13c2b044febfee19a867
+test,slides,transcribe2,1827,29,0,0,778,5,3,23,0,20,2,2,495,45,327,4192,a0c7b950e2fc66174e5e65732c75ed77b84f33faa9be13c2b044febfee19a867
+test,slides,small,1827,133,0,0,778,41,15,131,8,34,47,11,495,73,326,5409,a0c7b950e2fc66174e5e65732c75ed77b84f33faa9be13c2b044febfee19a867
+test,slides,large-v3,1827,44,0,0,778,12,3,31,2,20,2,10,495,61,358,2997,a0c7b950e2fc66174e5e65732c75ed77b84f33faa9be13c2b044febfee19a867
+test,improved,transcribe2,1827,26,2,5,778,3,2,23,0,20,2,1,495,32,286,3678,a0c7b950e2fc66174e5e65732c75ed77b84f33faa9be13c2b044febfee19a867
+test,improved,small,1827,100,7,40,778,26,13,131,2,34,31,9,495,47,266,4992,a0c7b950e2fc66174e5e65732c75ed77b84f33faa9be13c2b044febfee19a867
+test,improved,large-v3,1827,33,1,12,778,9,2,31,0,16,2,6,495,38,257,2684,a0c7b950e2fc66174e5e65732c75ed77b84f33faa9be13c2b044febfee19a867

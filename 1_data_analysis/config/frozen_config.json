@@ -1,0 +1,28 @@
+{
+  "selection_population": "transcribe2, dataset_set=dev",
+  "source_directory": "_orchestra/results/T004",
+  "settings": {
+    "V1": true,
+    "V2": true,
+    "V3": true,
+    "V4": true,
+    "V5": false,
+    "V6": false,
+    "V7": true,
+    "V8": true,
+    "V10": true,
+    "V9": "PS+LC",
+    "name_ending_required": true,
+    "exclude_money": true
+  },
+  "implementation_sha256": {
+    "_orchestra/results/T004/mask_new.py": "9abb95c42928f6d04ea428569c9c7ef3e5a44cfefe6b6879df5db5fe5f99eabe",
+    "_orchestra/results/T004/e6_numeric.py": "9e9919941ac1b55890b851d868c49d8214193b8b2411fb5312d41e96f003d3db",
+    "_orchestra/results/T004/e6_text.py": "9c7c106cd772527634ec882e45466eaea640bf853c02f0ce73094916115d70cf",
+    "_orchestra/results/T004/e2_ner.py": "a8e98d26ad8883261782546efa82956fb89ae7b983f64e1f9832b906ff0f9da9",
+    "_orchestra/results/T004/run_test_once.py": "1de7e6f1d5fcd0bbbce3fe830b1367901d8d44704446791545ca7d15d0a8cff9",
+    "data/aihub_counsel/_work/scripts/s3_mask.py": "90aba5a04275c7eeded0c9fdede20f0238dcd14a0bcbad222d98550b7ae1efe6",
+    "data/aihub_counsel/_work/scripts/kornum.py": "0fc02f7cf1adb8d39707c4629520825cfe38427c3b4a9c4eb9f73626f2d416f3",
+    "_orchestra/results/T001/W5_inventory.py": "e46685afee43c2eec93b42a42c29595d0c84fe0321eafde70f0dd5a78d5a59f8"
+  }
+}

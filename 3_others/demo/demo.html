@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transcript masking demo</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face { font-family: "Pretendard"; font-weight: 400; src: url("fonts/Pretendard-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "Pretendard"; font-weight: 600; src: url("fonts/Pretendard-SemiBold.woff2") format("woff2"); }
+  @font-face { font-family: "Pretendard"; font-weight: 700; src: url("fonts/Pretendard-Bold.woff2") format("woff2"); }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; background: #fff; }
+  #demo { width: 100%; height: 100%; }
+  .source { position: absolute; left: 32px; bottom: 10px; font: 14px "Pretendard", sans-serif; color: #7F8DB3; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="demo"></div>
+  <div class="source">Audio: AI Hub counselling speech dataset (NIA). Names and numbers in it are fictional.</div>
+</div>
+<script src="demo_player.js"></script>
+<script src="demo_data.js"></script>
+<script>
+// Space, Enter or Right (or the Play button) starts sound and typing; R replays; F toggles full screen.
+// The page scales to the window.
+(function () {
+  var stage = document.getElementById("stage"), player = null;
+  function fit() {
+    var s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = "translate(" + (innerWidth - 1920 * s) / 2 + "px," + (innerHeight - 1080 * s) / 2 + "px) scale(" + s + ")";
+  }
+  addEventListener("resize", fit); fit();
+  document.fonts.ready.then(function () {
+    player = DemoPlayer.mount(document.getElementById("demo"), window.DEMO_DATA);
+    if (new URLSearchParams(location.search).get("state") === "end") player.seekEnd();
+    window.DEMO_READY = { total: player.total, durations: player.durations, source: player.source };
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (!player || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    var k = ev.key, st = player.state();
+    if (k === " " || k === "Spacebar" || k === "Enter" || k === "ArrowRight") { if (st === "ready" || st === "paused") player.play(); }
+    else if (k === "r" || k === "R") player.replay();
+    else if (k === "f" || k === "F") { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }
+    else return;
+    ev.preventDefault();
+  });
+})();
+</script>
+</body>
+</html>
