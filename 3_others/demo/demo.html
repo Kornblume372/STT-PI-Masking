@@ -23,7 +23,8 @@
 <script src="demo_player.js"></script>
 <script src="demo_data.js"></script>
 <script>
-// Space, Enter or Right (or the Play button) starts sound and typing; R replays; F toggles full screen.
+// Opening the page starts sound and typing; if the browser blocks sound, the first click or key does.
+// Space, Enter or Right (or the Play button) also start it; R replays; F toggles full screen.
 // The page scales to the window.
 (function () {
   var stage = document.getElementById("stage"), player = null;
@@ -32,9 +33,25 @@
     stage.style.transform = "translate(" + (innerWidth - 1920 * s) / 2 + "px," + (innerHeight - 1080 * s) / 2 + "px) scale(" + s + ")";
   }
   addEventListener("resize", fit); fit();
+  // Autostart: if the browser blocks the sound, go back to the start state and let the first click or key start it.
+  var trying = false, armed = false;
+  function onAudio(n, how) {
+    if (!trying) return;
+    trying = false;
+    if (how.indexOf("blocked") === 0) { player.reset(); armed = true; }
+  }
+  function startArmed(ev) {
+    if (!armed) return;
+    armed = false;
+    ev.stopPropagation(); ev.preventDefault();
+    player.play();
+  }
+  addEventListener("click", startArmed, true);
+  addEventListener("keydown", startArmed, true);
   document.fonts.ready.then(function () {
-    player = DemoPlayer.mount(document.getElementById("demo"), window.DEMO_DATA);
+    player = DemoPlayer.mount(document.getElementById("demo"), window.DEMO_DATA, { onAudio: onAudio });
     if (new URLSearchParams(location.search).get("state") === "end") player.seekEnd();
+    else { trying = true; player.play(); }   // try to start as soon as the page opens
     window.DEMO_READY = { total: player.total, durations: player.durations, source: player.source };
   });
   document.addEventListener("keydown", function (ev) {
