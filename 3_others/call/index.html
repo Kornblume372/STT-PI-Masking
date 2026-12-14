@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call audio</title>
+<style>
+  @font-face { font-family: "Pretendard"; font-weight: 400; src: url("../demo/fonts/Pretendard-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "Pretendard"; font-weight: 600; src: url("../demo/fonts/Pretendard-SemiBold.woff2") format("woff2"); }
+  @font-face { font-family: "Pretendard"; font-weight: 700 800; src: url("../demo/fonts/Pretendard-Bold.woff2") format("woff2"); }
+  :root { --ink: #1d315d; --panel: #eef2fb; }
+  html { height: 100%; }
+  body { margin: 0; height: 100%; background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; font-family: "Pretendard", sans-serif; }
+  .phone { font-size: min(1.6vh, 2.6vw); display: flex; flex-direction: column; align-items: center; width: 27em; height: 52em; padding: 2.2em 2em 3.4em; border-radius: 4.4em; background: var(--ink); color: #fff; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; }
+  .phone .notch { width: 7.2em; height: 0.8em; border-radius: 0.4em; background: rgba(255,255,255,0.28); }
+  .phone .state { margin-top: 3.2em; font-size: 2em; font-weight: 600; color: #c3cdea; }
+  .phone .avatar { margin-top: 0.5em; font-size: 3.2em; width: 2.75em; height: 2.75em; border-radius: 50%; background: var(--panel); color: var(--ink); font-weight: 800; line-height: 1; display: flex; align-items: center; justify-content: center; }
+  .phone .who { margin-top: 0.7em; font-size: 2.8em; font-weight: 700; color: #fff; }
+  .phone .wave { margin-top: 3em; height: 5.6em; display: flex; align-items: center; gap: 0.7em; }
+  .phone .wave i { display: block; width: 0.7em; border-radius: 0.35em; background: #fff; }
+  .phone .play { margin-top: auto; width: 7.6em; height: 7.6em; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .phone .play svg { width: 3.6em; height: 3.6em; }
+  .phone .play .pause { display: none; }
+  .phone.playing .play .go { display: none; }
+  .phone.playing .play .pause { display: block; }
+  .phone:focus-visible { outline: 0.4em solid #7d93c9; outline-offset: 0.6em; }
+  @keyframes talk { from { transform: scaleY(0.45); } to { transform: scaleY(1); } }
+  .phone.playing .wave i { animation: talk 0.9s ease-in-out infinite alternate; }
+  .phone.playing .wave i:nth-child(2n) { animation-duration: 0.7s; }
+  .phone.playing .wave i:nth-child(3n) { animation-duration: 1.1s; }
+  @media (prefers-reduced-motion: reduce) { .phone.playing .wave i { animation: none; } }
+  .src { position: fixed; left: 0; right: 0; bottom: 1.8vh; text-align: center; font-size: max(11px, 1.4vh); font-weight: 600; color: #8a93a8; }
+</style>
+</head>
+<body>
+<button type="button" id="phone" class="phone"><span class="notch"></span><span class="state" id="state">Incoming call</span><span class="avatar">AI</span><span class="who">AI assistant</span><span class="wave"><i style="height: 22%"></i><i style="height: 48%"></i><i style="height: 80%"></i><i style="height: 36%"></i><i style="height: 100%"></i><i style="height: 58%"></i><i style="height: 30%"></i><i style="height: 72%"></i><i style="height: 44%"></i><i style="height: 18%"></i></span><span class="play"><svg class="go" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#1d315d"/></svg><svg class="pause" viewBox="0 0 24 24"><path d="M7 5.5h3.6v13H7zM13.4 5.5H17v13h-3.6z" fill="#1d315d"/></svg></span></button>
+<p class="src">Audio: excerpt from the YouTube Short "AI가 대신 전화해서 약속까지 잡아 줬다 피클 AI 비서 써 봄"</p>
+<audio id="voice" src="opening.mp3" preload="auto"></audio>
+<script>
+// Opening the page tries to play; if the browser blocks sound, a click anywhere, Space or Enter plays and pauses.
+(function () {
+  var phone = document.getElementById("phone"), state = document.getElementById("state"), voice = document.getElementById("voice");
+  function show(on) { phone.classList.toggle("playing", on); state.textContent = on ? "On call" : "Incoming call"; }
+  voice.addEventListener("play", function () { show(true); });
+  voice.addEventListener("pause", function () { show(false); });
+  voice.addEventListener("ended", function () { show(false); });
+  function toggle() {
+    if (voice.paused) { if (voice.ended) voice.currentTime = 0; voice.play().catch(function () {}); }
+    else voice.pause();
+  }
+  document.addEventListener("click", function (ev) { ev.preventDefault(); toggle(); });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === " " || ev.key === "Spacebar" || ev.key === "Enter") { ev.preventDefault(); toggle(); }
+  });
+  voice.play().catch(function () { show(false); });
+})();
+</script>
+</body>
+</html>
